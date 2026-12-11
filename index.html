@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ROAM &mdash; The Journey Matters</title>
+    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="shell topbar">
+      <a aria-label="ROAM home" class="brand" href="#">
+        <img alt="" class="brand-mark" src="logo.svg" />
+
+        <span>
+          ROAM
+          <small> THE JOURNEY MATTERS </small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#planner"> Plan a trip </a>
+        <a href="#routes"> Route options </a>
+        <a href="#daily"> Travel smarter </a>
+      </nav>
+
+      <button
+        class="top-action"
+        onclick="
+          document
+            .querySelector('#planner')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        Plan my commute &nearrow;
+      </button>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">A better way to get there</div>
+
+          <h1>
+            Make room for the
+            <em> journey. </em>
+          </h1>
+
+          <p class="hero-copy">
+            Your day is more than the destination. Find a route that fits your
+            time, your budget, and the way you want to move.
+          </p>
+
+          <div class="hero-buttons">
+            <button
+              class="btn btn-primary"
+              onclick="
+                document
+                  .querySelector('#planner')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Find my route &nearrow;
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="
+                document
+                  .querySelector('#daily')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Travel tips &darr;
+            </button>
+          </div>
+        </div>
+
+        <div aria-label="Abstract route illustration" class="hero-visual">
+          <div class="visual-grid"></div>
+
+          <svg
+            aria-hidden="true"
+            class="route-line"
+            fill="none"
+            preserveaspectratio="xMidYMid meet"
+            viewbox="0 0 520 380"
+          >
+            <path
+              d="M55 300 C110 280 110 215 170 218 S220 290 275 230 S315 100 385 120 S425 205 480 75"
+              stroke="#ff784f"
+              stroke-dasharray="2 11"
+              stroke-linecap="round"
+              stroke-width="4"
+            ></path>
+
+            <path
+              d="M55 300 C110 280 110 215 170 218 S220 290 275 230 S315 100 385 120 S425 205 480 75"
+              stroke="#ff784f"
+              stroke-linecap="round"
+              stroke-opacity=".14"
+              stroke-width="22"
+            ></path>
+
+            <circle cx="55" cy="300" fill="#d7f36b" r="9"></circle>
+            <circle cx="480" cy="75" fill="#ff784f" r="9"></circle>
+            <circle cx="275" cy="230" fill="#91b8ff" r="6"></circle>
+
+            <path
+              d="M80 90 L125 90 M102 67 L102 112 M390 270 L430 270 M410 250 L410 290"
+              stroke="#fff"
+              stroke-linecap="round"
+              stroke-opacity=".25"
+              stroke-width="2"
+            ></path>
+          </svg>
+
+          <div class="floating-card fc-one">
+            <small><span class="dot"> </span>YOUR DAY, IN MOTION</small>
+            <strong> One step at a time. </strong>
+          </div>
+
+          <div class="floating-card fc-three">
+            <small> ROUTE CHECK </small>
+            <strong> 3 ways to get there </strong>
+          </div>
+
+          <div class="floating-card fc-two">
+            <small> MAKE IT COUNT </small>
+            <strong> Less guesswork. More life. </strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="planner">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Your trip starts here</div>
+            <h2>Where are you headed?</h2>
+          </div>
+
+          <p>Simple plans for everyday journeys.</p>
+        </div>
+
+        <div class="planner">
+          <form id="tripForm">
+            <div class="fields">
+              <div class="field">
+                <label for="from"> Starting point </label>
+                <div class="input-wrap">
+                  <span class="pin"> ● </span>
+                  <input
+                    id="from"
+                    name="from"
+                    placeholder="e.g. Home, Quezon City"
+                    required=""
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="to"> Destination </label>
+                <div class="input-wrap">
+                  <span class="pin"> ◎ </span>
+                  <input
+                    id="to"
+                    name="to"
+                    placeholder="e.g. Office, Makati"
+                    required=""
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label id="priorityLabel" for="priorityButton">
+                  My priority
+                </label>
+
+                <div class="dropdown" id="priorityDropdown">
+                  <select hidden id="priority" name="priority">
+                    <option value="balanced">Balanced</option>
+                    <option value="fast">Fastest trip</option>
+                    <option value="cheap">Lowest cost</option>
+                    <option value="easy">Fewer transfers</option>
+                  </select>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    class="dropdown-button"
+                    id="priorityButton"
+                    type="button"
+                  >
+                    Balanced
+                  </button>
+                  <ul class="dropdown-list" hidden role="listbox"></ul>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit">
+                Compare routes &nearrow;
+              </button>
+            </div>
+          </form>
+
+          <p class="planner-note">
+            Times and fares are estimates based on distance, not live transit
+            data. Check local operators before travelling.
+          </p>
+        </div>
+      </section>
+
+      <section id="routes">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Pick your pace</div>
+            <h2 id="routeHeading">Three ways to get there</h2>
+          </div>
+
+          <p id="routeSub">Compare time, cost, and convenience.</p>
+        </div>
+
+        <div aria-live="polite" class="results" id="routeResults"></div>
+      </section>
+
+      <section
+        aria-live="polite"
+        class="panel booking-panel"
+        hidden
+        id="myBooking"
+      >
+        <img alt="ROAM logo" class="booking-logo" src="logo.svg" />
+        <div class="eyebrow">Demo booking</div>
+        <h3 id="bookingTitle">Your booking</h3>
+        <span class="tag">Sample only · Not valid for travel</span>
+        <p class="panel-sub">
+          Saved on this device only. Driver and plate details are made up. No
+          ride or ticket is actually reserved.
+        </p>
+        <dl class="booking-details" id="bookingDetails"></dl>
+        <button class="btn btn-secondary" id="cancelBooking" type="button">
+          Cancel booking
+        </button>
+      </section>
+
+      <section id="map-section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">See the bigger picture</div>
+            <h2>Your route on Google Maps</h2>
+          </div>
+
+          <p>Enter your locations above, then preview the map.</p>
+        </div>
+
+        <div class="panel map-panel">
+          <div class="map-toolbar">
+            <div>
+              <h3 id="mapTitle">Explore your commute</h3>
+              <p id="mapDescription">
+                The map preview updates after you compare a trip.
+              </p>
+            </div>
+
+            <span class="tag"> Google Maps </span>
+          </div>
+
+          <iframe
+            allowfullscreen=""
+            class="map-frame"
+            id="googleMap"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Quezon+City%2C+Metro+Manila&amp;output=embed"
+            title="Google Maps route preview"
+          >
+          </iframe>
+
+          <div class="map-actions">
+            <a
+              href="https://www.google.com/maps/dir/?api=1"
+              id="openDirections"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Open directions in Google Maps &nearrow;
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit"
+              id="openTransit"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Transit directions &nearrow;
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking"
+              id="openWalking"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Walking directions &nearrow;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid" id="daily">
+        <div class="panel">
+          <div class="eyebrow">A smoother commute</div>
+
+          <h3>Your journey, broken down</h3>
+
+          <p class="panel-sub" id="timelineNote">
+            Compare routes to see your departure and arrival time.
+          </p>
+
+          <div class="stop-list" id="stopList"></div>
+        </div>
+
+        <aside class="panel">
+          <div class="eyebrow">Little things, big difference</div>
+
+          <h3>Travel smarter</h3>
+
+          <p class="panel-sub">
+            Small habits that can make an unfamiliar route feel easier.
+          </p>
+
+          <div class="tips">
+            <div class="tip">
+              <span class="tip-symbol"> 🧭 </span>
+
+              <div>
+                <strong> Confirm your direction </strong>
+
+                <p>
+                  Check the destination sign or route direction before boarding.
+                </p>
+              </div>
+            </div>
+
+            <div class="tip">
+              <span class="tip-symbol"> ⏱️ </span>
+
+              <div>
+                <strong> Build in a buffer </strong>
+                <p>
+                  Allow extra time for queues, transfers, and unexpected delays.
+                </p>
+              </div>
+            </div>
+
+            <div class="tip">
+              <span class="tip-symbol"> 🔋 </span>
+
+              <div>
+                <strong> Keep your phone ready </strong>
+
+                <p>
+                  Charge up before leaving and save important details for
+                  offline access.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span> &copy; 2026 ROAM &mdash; The Journey Matters </span>
+      <span> Made for the everyday in-between. </span>
+    </footer>
+
+    <dialog aria-labelledby="successTitle" class="success" id="successDialog">
+      <svg aria-hidden="true" class="check" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="23" />
+        <path d="M15 27 l8 8 l15 -17" />
+      </svg>
+      <h3 id="successTitle">Route selected!</h3>
+      <p class="panel-sub" id="successNote">
+        Demo booking only. Nothing is actually reserved.
+      </p>
+      <dl class="booking-details" id="successDetails"></dl>
+      <form method="dialog">
+        <button class="btn btn-primary" id="successClose">
+          View my booking
+        </button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
